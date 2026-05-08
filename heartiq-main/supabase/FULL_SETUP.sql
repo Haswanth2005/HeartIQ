@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   user_id UUID NOT NULL UNIQUE REFERENCES auth.users(id) ON DELETE CASCADE,
   display_name TEXT,
   avatar_url TEXT,
+  dob TEXT,
   role text NOT NULL DEFAULT 'patient' CHECK (role IN ('patient','doctor')),
   specialty text,
   license_number text,
